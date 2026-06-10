@@ -1,0 +1,49 @@
+[package]
+name = "racon"
+kind = "tool"
+version = "1.5.0"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/racon"
+
+[command]
+name = "taf-racon"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/racon:1.5.0-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["genome-polishing", "long-read", "consensus", "assembly", "genomics"]
+keywords = ["racon", "long-read", "polishing", "consensus", "PacBio", "Oxford Nanopore", "ONT", "PAF", "SAM", "MHAP", "assembly"]
+description = "Racon 1.5.0 CPU command-line runtime for long-read and short-read contig polishing or read error correction from FASTA/FASTQ sequences and MHAP/PAF/SAM overlaps."
+
+[upstream]
+name = "Racon"
+type = "github"
+repo = "lbcb-sci/racon"
+homepage = "https://github.com/lbcb-sci/racon"
+manual = "https://github.com/lbcb-sci/racon#readme"
+release_url = "https://github.com/lbcb-sci/racon/releases/tag/1.5.0"
+downloads = "https://github.com/lbcb-sci/racon.git"
+version = "1.5.0"
+license = "MIT"
+citation = "Vaser et al. 2017, Fast and accurate de novo genome assembly from noisy long reads"
+doi = "10.1101/gr.214270.116"
+pmid = "28100585"
+watch = "tags"
+
+[smoke]
+backend = "docker"
+timeout = 120
+exist = ["racon", "bash", "sh", "ldd", "grep", "sed"]
+test = ["racon --version | grep -Fx '1.5.0' >/dev/null", "racon --help 2>&1 | grep -F 'usage: racon' >/dev/null && racon --help 2>&1 | grep -F '<sequences> <overlaps> <target sequences>' >/dev/null", "ldd \"$(command -v racon)\" | grep -F 'libz' >/dev/null", "tmp=/tmp/taf-racon-smoke-$$; rm -rf \"$tmp\"; mkdir -p \"$tmp\"; cd \"$tmp\"; racon -t 1 /opt/racon/share/testdata/sample_reads.fastq.gz /opt/racon/share/testdata/sample_overlaps.paf.gz /opt/racon/share/testdata/sample_layout.fasta.gz > polished.fa; test -s polished.fa; grep -F '>utg000001l' polished.fa >/dev/null; grep -E '^[ACGTN]+$' polished.fa >/dev/null; rm -rf \"$tmp\""]
