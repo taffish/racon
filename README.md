@@ -1,52 +1,44 @@
-# taf-racon
+# Racon
 
-`taf-racon` packages Racon `1.5.0`, a fast consensus module for polishing
-contigs or correcting reads from sequence-to-sequence overlaps.
+Racon polishes contigs or corrects reads from overlapping sequences and their alignments.
 
-Racon takes three inputs:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- reads or sequences used for correction in FASTA/FASTQ format
-- overlaps or alignments in MHAP, PAF, or SAM format
-- target contigs or target sequences in FASTA/FASTQ format
+**TAFFISH Tool** · `racon` · `1.5.0-r1` · [Upstream](https://github.com/lbcb-sci/racon) · [TAFFISH Hub](https://taffish.github.io/en/apps/racon/1.5.0-r1/)
 
-It writes polished FASTA records to standard output.
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-## Package Identity
+## Installation
 
-- name: `racon`
-- command: `taf-racon`
-- TAFFISH version: `1.5.0-r1`
-- kind: `tool`
-- container: `ghcr.io/taffish/racon:1.5.0-r1`
-- native platforms: `linux/amd64`, `linux/arm64`
-- upstream: Racon `1.5.0`
-- upstream source: `https://github.com/lbcb-sci/racon.git`
-- upstream tag commit: `a2cfcac281d312a73912a97d6d960404f516c389`
-- upstream license: MIT
-- TAFFISH app license: Apache-2.0
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-## Upstream Repository
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install racon 1.5.0-r1
+```
+
+## Quick Start
+
+Use reads in `reads.fq`, contigs in `contigs.fa` and their matching read-to-contig mappings in `overlaps.paf`.
+
+```sh
+taf-racon-v1.5.0-r1 racon -t 8 reads.fq overlaps.paf contigs.fa > polished.fa
+```
+
+Check `polished.fa` for the polished FASTA records.
+
+## Usage
+
+### Upstream Repository
 
 The user-facing historical repository `isovic/racon` states that it is no
 longer officially maintained and points to `lbcb-sci/racon` as the current
 official repository. This TAFFISH app therefore tracks `lbcb-sci/racon` and
 uses its `1.5.0` release tag.
 
-## Installation
-
-```sh
-taf install racon
-```
-
-Then run:
-
-```sh
-taf-racon --help
-taf-racon -- --help
-taf-racon racon --version
-```
-
-## Command Usage
+### Command Usage
 
 The default upstream command is `racon`:
 
@@ -93,7 +85,74 @@ Common options:
 
 Input files may be gzip-compressed, as supported by upstream Racon.
 
-## Packaged Runtime
+### TAFFISH help
+
+```sh
+taf-racon-v1.5.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/racon/1.5.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Racon accepts FASTA or FASTQ for both the reads and the target sequences. The matching overlaps can be in MHAP, PAF or SAM format. Polished FASTA records go to standard output.
+
+## Technical Details
+
+Release: [v1.5.0-r1](https://github.com/taffish/racon/tree/v1.5.0-r1) · [Package manifest](https://github.com/taffish/racon/blob/79417892d5bb320e01fc6cdddab7a47ea26eff32/taffish.toml) · Image: `ghcr.io/taffish/racon:1.5.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`taf-racon` packages Racon `1.5.0`, a fast consensus module for polishing
+contigs or correcting reads from sequence-to-sequence overlaps.
+
+Racon takes three inputs:
+
+- reads or sequences used for correction in FASTA/FASTQ format
+- overlaps or alignments in MHAP, PAF, or SAM format
+- target contigs or target sequences in FASTA/FASTQ format
+
+It writes polished FASTA records to standard output.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- name: `racon`
+- command: `taf-racon`
+- TAFFISH version: `1.5.0-r1`
+- kind: `tool`
+- container: `ghcr.io/taffish/racon:1.5.0-r1`
+- native platforms: `linux/amd64`, `linux/arm64`
+- upstream: Racon `1.5.0`
+- upstream source: `https://github.com/lbcb-sci/racon.git`
+- upstream tag commit: `a2cfcac281d312a73912a97d6d960404f516c389`
+- upstream license: MIT
+- TAFFISH app license: Apache-2.0
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+```sh
+taf install racon
+```
+
+Then run:
+
+```sh
+taf-racon --help
+taf-racon -- --help
+taf-racon racon --version
+```
+
+</details>
+
+<details>
+<summary>Packaged Runtime</summary>
 
 This image builds Racon from the official `lbcb-sci/racon` `1.5.0` Git tag
 using the upstream CMake build. The build disables tests, wrapper, and CUDA, and
@@ -119,7 +178,10 @@ wrapper script is documented upstream as a convenience layer for subsampling
 and chunking large datasets; users can reproduce those operations explicitly
 with separate tools or flows.
 
-## Validation
+</details>
+
+<details>
+<summary>Validation</summary>
 
 The smoke checks cover:
 
@@ -132,15 +194,27 @@ Smoke tests are intentionally small and offline. They verify the container,
 runtime dependencies, and a minimal positive execution path; they do not
 benchmark Racon or validate polishing quality on a real genome assembly.
 
-## Citation
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Citation
 
 Vaser R, Sović I, Nagarajan N, Šikić M. Fast and accurate de novo genome
 assembly from noisy long reads. Genome Research. 2017.
 DOI: `10.1101/gr.214270.116`; PMID: `28100585`.
 
-## Upstream
+### Upstream
 
 - homepage: <https://github.com/lbcb-sci/racon>
 - releases: <https://github.com/lbcb-sci/racon/releases>
 - current release: <https://github.com/lbcb-sci/racon/releases/tag/1.5.0>
 - historical repository: <https://github.com/isovic/racon>
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
