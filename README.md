@@ -8,6 +8,10 @@ Racon polishes contigs or corrects reads from overlapping sequences and their al
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Racon 1.5.0 provides the CPU executable `racon` for consensus polishing and read correction. Overlap generation requires a separate aligner. This build omits CUDA support and the optional `racon_wrapper` script.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
